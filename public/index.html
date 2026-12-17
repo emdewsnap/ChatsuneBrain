@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatsune Brain</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">LOCAL SPEECH + EXPRESSIONS</span><h1>Chatsune Brain</h1>
+      <p>Give your model something to say, and a face to match.</p></header>
+    <section class="connections">
+      <p id="connections">Checking VTS-POG...</p>
+      <label for="port">VTube Studio API port</label>
+      <input id="port" type="number" min="1" max="65535" step="1" value="8001" required>
+      <button id="connect">Connect / refresh model</button>
+      <small>First connection: click Allow for Chatsune Brain inside VTube Studio.</small>
+      <small>Use the API port of the instance with your model. Clear your expression before switching ports; switching cancels its pending auto-clear.</small>
+    </section>
+    <form id="speech">
+      <label for="text">What should your model say?</label>
+      <textarea id="text" rows="5" maxlength="2000" required placeholder="Wow, that's awesome! Thank you!"></textarea>
+      <p id="preview">Detected emotion: neutral</p>
+      <div class="actions">
+        <button id="send" type="submit" disabled>Say it + change expression</button>
+        <button id="rewrite" type="button" class="secondary">AI rewrite (preview only)</button>
+        <button id="skip" type="button" class="secondary">Skip current audio</button>
+        <button id="reset" type="button" class="secondary" disabled>Clear my expression</button>
+      </div>
+    </form>
+    <p id="result" role="status" aria-live="polite">Connect to discover your model's expressions.</p>
+    <section>
+      <h2>Local AI game companion</h2>
+      <p>Playful, friendly, sassy reactions from <strong>gemma3:4b</strong> in Ollama. Screenshots stay on this PC; only the generated speech text goes to VTS-POG.</p>
+      <div class="actions">
+        <button id="checkAi" class="secondary">Check local AI</button>
+        <button id="chooseWindow" class="secondary">Select game window</button>
+        <button id="reactOnce" disabled>React once</button>
+        <button id="startReactions" disabled>Start occasional reactions</button>
+        <button id="stopSharing" class="secondary" disabled>Stop sharing / reactions</button>
+      </div>
+      <p id="aiStatus" role="status" aria-live="polite">AI is off. Install Ollama and run: ollama pull gemma3:4b</p>
+      <video id="gamePreview" autoplay muted playsinline hidden aria-label="Selected game window preview"></video>
+      <small>Choose only your game in the browser's Window tab, not the entire screen. Selecting a window previews it; Start or React once sends screenshots to local Ollama. Automatic checks happen no more than once every 30 seconds and skip uninteresting or unchanged scenes. Keep this panel open. Stop sharing also discards pending AI reactions; audio already submitted may need Skip current audio.</small>
+    </section>
+    <section>
+      <h2>Emotion mappings</h2>
+      <p id="model">No model connected.</p>
+      <p>Suggestions use expression names. Adjust them below; mappings are saved in this browser per model.</p>
+      <div id="mappings"></div>
+      <small>Typed speech uses English keyword emotions; AI game reactions select their own emotion. Expressions change when submitted and clear 1.5 seconds after speech finishes. With queued messages, clearing waits for the queue to finish. Unmapped emotions clear only expressions this program activated.</small>
+    </section>
+  </main>
+</body>
+</html>
